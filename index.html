@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio-Synth</title>
+<meta name="description" content="Bio-Synth: una máquina sonora y una pieza gráfica que funcionan como archivo de biodiversidad sonora de Chile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Diagrama de experiencia de usuario (ancho completo) */
+.flowimg { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.flowimg__scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); }
+.flowimg img { display: block; width: 100%; min-width: 880px; height: auto; }
+.flowimg figcaption { font-size: .85rem; color: var(--muted); }
+
+/* Esquemático (ancho completo) */
+.schematic { margin: 24px 0 0; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.schematic__scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); }
+.schematic img { display: block; width: 100%; min-width: 880px; height: auto; }
+.schematic figcaption { font-size: .85rem; color: var(--muted); }
+
+/* Hardware: bloques agrupados */
+.hw { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.hw__group { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px; border: 1px solid var(--line); background: var(--paper); }
+.hw__group > h4 { text-align: center; font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.hw__group--proc { flex: 2 1 460px; background: #A6B87E; border-color: #8FA365; }
+.hw__group--out { background: var(--green); border-color: var(--green); color: var(--cream); }
+.hw__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.hw__row > .hw__box { flex: 1 1 140px; }
+.hw__box { background: var(--paper); color: var(--ink); border: 1px solid var(--green); padding: 14px 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; justify-content: center; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
+.hw__box strong { font-weight: 600; font-size: .9rem; }
+.hw__box span { font-size: .8rem; color: var(--muted); }
+.hw__link { flex: 0 0 112px; display: flex; flex-direction: column; justify-content: center; gap: 10px; text-align: center; color: var(--green); }
+.hw__link p { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hw__link small { font-size: .72rem; line-height: 1.25; color: var(--muted); }
+.hw__link b { font-size: 1.4rem; line-height: 1; font-weight: 400; }
+@media (max-width: 760px) {
+  .hw__link { flex: 1 1 100%; }
+  .hw__link p { flex-direction: row; justify-content: center; gap: 8px; }
+  .hw__link b { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#inicio">BIO-SYNTH</a>
+    <nav aria-label="Principal">
+      <ul class="nav">
+        <li><a href="#funcionamiento">Funcionamiento</a></li>
+        <li><a href="#marco-teorico">Marco teórico</a></li>
+        <li><a href="#materiales">Materiales</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section id="inicio" class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <h1>BIO-SYNTH</h1>
+      <p class="lead">Una máquina sonora y una pieza gráfica informativa. El instrumento funciona como un pequeño archivo de biodiversidad sonora y como una herramienta para explorar y componer un imaginario de paisaje sonoro.</p>
+      <p class="actions"><a class="btn btn--light" href="#demo">Ver demostración</a> <a class="btn btn--ghost" href="https://github.com/disenoUDP/dis8645-2026-2/tree/main/examen/grupo-03" target="_blank" rel="noopener">Github</a></p>
+      <p class="credits">Magdalena Balart - Catalina Oyanedel - Yaira Ruiz - Marcela Zuñiga<br>Equipo docente: Aarón Montoya - Matías Serrano - Emilia Guerra</p>
+    </div>
+    <div class="hero__img"><figure class="slot slot--dark" style="--ratio:4/3"><span>Imagen principal: render final de la máquina</span></figure></div>
+  </div>
+</section>
+<section id="funcionamiento" class="sec">
+<div class="wrap">
+  <header class="sec__head">
+    <h2>Funcionamiento</h2>
+    <p class="lead">Cómo se usa la máquina, cómo se conectan sus partes y cómo el código decide qué suena.</p>
+  </header>
+
+  <div class="annots">
+    <figure class="annot">
+      <div class="annot__box">
+        <img src="img/maquina-lateral.jpg" alt="Costado de la máquina Bio-Synth sobre el pasto, con el botón, el volumen y el paso del tiempo">
+        <svg viewBox="0 0 100 75" aria-hidden="true"><line x1="27" y1="6.75" x2="55" y2="32.33"/><line x1="87" y1="15.00" x2="74.8" y2="28.88"/><line x1="80" y1="67.50" x2="64.7" y2="51.53"/><circle cx="55" cy="32.33" r="0.9"/><circle cx="74.8" cy="28.88" r="0.9"/><circle cx="64.7" cy="51.53" r="0.9"/></svg>
+        <span class="pill" style="left:27%;top:9%">Encendido-apagado</span><span class="pill" style="left:87%;top:20%">Volumen</span><span class="pill" style="left:80%;top:90%">Paso del tiempo</span>
+      </div>
+      <figcaption>Encendido, volumen y paso del tiempo</figcaption>
+    </figure>
+    <figure class="annot">
+      <div class="annot__box">
+        <img src="img/maquina-frontal.jpg" alt="Frente de la máquina Bio-Synth con las perillas de selección y de porcentaje de aparición">
+        <svg viewBox="0 0 100 75" aria-hidden="true"><line x1="22" y1="32.25" x2="44.3" y2="48.60"/><line x1="41" y1="18.75" x2="55.3" y2="46.20"/><line x1="64" y1="24.75" x2="64.1" y2="44.17"/><line x1="84" y1="15.75" x2="73.1" y2="42.08"/><line x1="22" y1="60.75" x2="46.2" y2="53.62"/><line x1="38" y1="69.00" x2="56.9" y2="51.00"/><line x1="60" y1="63.75" x2="65.3" y2="48.53"/><line x1="80" y1="69.75" x2="74.1" y2="46.50"/><circle cx="44.3" cy="48.60" r="0.9"/><circle cx="55.3" cy="46.20" r="0.9"/><circle cx="64.1" cy="44.17" r="0.9"/><circle cx="73.1" cy="42.08" r="0.9"/><circle cx="46.2" cy="53.62" r="0.9"/><circle cx="56.9" cy="51.00" r="0.9"/><circle cx="65.3" cy="48.53" r="0.9"/><circle cx="74.1" cy="46.50" r="0.9"/></svg>
+        <span class="pill" style="left:22%;top:43%">Selección anfibios</span><span class="pill" style="left:41%;top:25%">Selección aves</span><span class="pill" style="left:64%;top:33%">Selección insectos</span><span class="pill" style="left:84%;top:21%">Selección mamíferos</span><span class="pill" style="left:22%;top:81%">% aparición anfibios</span><span class="pill" style="left:38%;top:92%">% aparición aves</span><span class="pill" style="left:60%;top:85%">% aparición insectos</span><span class="pill" style="left:80%;top:93%">% aparición mamíferos</span>
+      </div>
+      <figcaption>Selección de especie y porcentaje de aparición por categoría</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">Cómo se compone un paisaje sonoro</h3>
+  <p class="statement">Dos tipos de potenciómetros funcionan en base a probabilidades y tendencias, para mantener la aleatoriedad del paisaje sonoro: el de probabilidad de aparición y el del paso del tiempo.</p>
+
+  <h3 class="sub">Experiencia de usuario: cómo se usa la máquina</h3>
+  <p class="lead lead--dark">Recorrido de quien usa el instrumento, desde que lo enciende hasta que lo apaga. Durante la reproducción se pueden ajustar los controles en cualquier momento.</p>
+  <figure class="flowimg">
+    <div class="flowimg__scroll">
+      <img src="img/experiencia-usuario.png" width="960" height="235"
+           alt="Diagrama de flujo de la experiencia de usuario: inicio, encender máquina, inicio del paisaje sonoro y ajuste de controles. Desde los controles se regulan la selección de especies, la probabilidad de aparición, el tempo y el volumen, que llevan a la reproducción de sonidos. Luego se pregunta si se apaga la máquina: si no, se vuelve al ajuste de controles; si sí, termina.">
+    </div>
+    <figcaption>Flujo de uso: los cuatro controles alimentan la reproducción de sonidos, y el ciclo se repite hasta apagar la máquina.</figcaption>
+  </figure>
+
+  <h3 class="sub">Hardware: de las perillas al parlante</h3>
+  <div class="hw">
+    <div class="hw__group hw__group--in">
+      <h4>1. Entradas</h4>
+      <div class="hw__box"><strong>10 potenciómetros B100K</strong><span>Selección de especies · Probabilidad · Tempo · Volumen</span></div>
+      <div class="hw__box"><strong>Botón</strong><span>Encendido / apagado</span></div>
+    </div>
+    <div class="hw__link">
+      <p><small>Señales analógicas</small><b aria-hidden="true">→</b></p>
+      <p><small>Señal digital</small><b aria-hidden="true">→</b></p>
+    </div>
+    <div class="hw__group hw__group--proc">
+      <h4>2. Procesamiento</h4>
+      <div class="hw__row">
+        <div class="hw__box"><strong>Multiplexor</strong><span>CD74HC4067: elige qué potenciómetro se lee</span></div>
+        <div class="hw__link">
+          <p><small>Señal SIG</small><b aria-hidden="true">→</b></p>
+          <p><b aria-hidden="true">←</b><small>Selección de canal S0 · S1 · S2 · S3</small></p>
+        </div>
+        <div class="hw__box"><strong>Raspberry Pi Pico 2 W</strong><span>Lee e interpreta los controles y genera el audio</span></div>
+      </div>
+    </div>
+    <div class="hw__link">
+      <p><small>Audio digital I2S</small><b aria-hidden="true">→</b></p>
+    </div>
+    <div class="hw__group hw__group--out">
+      <h4>3. Reproducción</h4>
+      <div class="hw__row">
+        <div class="hw__box"><strong>Amplificador</strong><span>MAX98357A (I2S)</span></div>
+        <div class="hw__box"><strong>Parlante</strong><span>8 Ω</span></div>
+      </div>
+    </div>
+  </div>
+  <figure class="schematic">
+    <div class="schematic__scroll"><img src="img/esquematico.png" alt="Esquemático de conexiones de Bio-Synth: potenciómetros y botón conectados al multiplexor y a la Raspberry Pi Pico 2 W, que envía audio digital I2S al amplificador MAX98357A y al parlante."></div>
+    <figcaption>Esquemático de conexiones</figcaption>
+  </figure>
+
+  <h3 class="sub">Código: qué hace la máquina en cada vuelta</h3>
+  <div class="split split--code">
+    <div>
+      <ol class="steps">
+        <li><span class="num">1</span><h4>Inicialización</h4><p>Prepara componentes y sistema.</p></li>
+        <li><span class="num">2</span><h4>Lectura de controles</h4><p>Lee potenciómetros mediante el multiplexor.</p></li>
+        <li><span class="num">3</span><h4>Procesamiento</h4><p>Interpreta especie, probabilidad, tiempo y volumen.</p></li>
+        <li><span class="num">4</span><h4>Generación de audio</h4><p>Selecciona y procesa los sonidos.</p></li>
+        <li><span class="num">5</span><h4>Salida de audio</h4><p>Envía la señal I2S, amplifica y reproduce.</p></li>
+      </ol>
+      <p class="note">¿Máquina encendida? Si está encendida, el ciclo vuelve al paso 2. Si está apagada, termina.</p>
+    </div>
+    <div class="code">
+      <h4>Estructura del código</h4>
+<pre>codigo/
+├ main.cpp
+├ amplificador .h .cpp
+├ boton .h .cpp
+├ audios_pcm.h
+├ audios .h .cpp
+├ categorias.h
+├ multiplexor .h .cpp
+├ potenciometros .h .cpp
+└ temporalidad .h .cpp</pre>
+    </div>
+  </div>
+
+  <h3 class="sub">Temporalidad: cómo cambia la presencia de cada especie</h3>
+  <p class="lead lead--dark">Cada especie sigue una trayectoria entre 2005 y 2025. Es una decisión de diseño apoyada en información ecológica y no un censo anual.</p>
+  <div class="split">
+    <div class="chart" id="grafico">
+      <div class="tabs" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="is-on" data-cat="Todas">Todas</button>
+        <button type="button" data-cat="Anfibios">Anfibios</button>
+        <button type="button" data-cat="Aves">Aves</button>
+        <button type="button" data-cat="Insectos">Insectos</button>
+        <button type="button" data-cat="Mamíferos">Mamíferos</button>
+      </div>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Presencia sonora por especie entre 2005 y 2025">
+        <g class="grid">
+          <line x1="44" y1="260" x2="504" y2="260"/><text x="36" y="264" text-anchor="end">0%</text>
+          <line x1="44" y1="205" x2="504" y2="205"/><text x="36" y="209" text-anchor="end">25%</text>
+          <line x1="44" y1="150" x2="504" y2="150"/><text x="36" y="154" text-anchor="end">50%</text>
+          <line x1="44" y1="95" x2="504" y2="95"/><text x="36" y="99" text-anchor="end">75%</text>
+          <line x1="44" y1="40" x2="504" y2="40"/><text x="36" y="44" text-anchor="end">100%</text>
+        </g>
+        <g class="xs">
+          <text x="44" y="284" text-anchor="middle">2005</text>
+          <text x="159" y="284" text-anchor="middle">2010</text>
+          <text x="274" y="284" text-anchor="middle">2015</text>
+          <text x="389" y="284" text-anchor="middle">2020</text>
+          <text x="504" y="284" text-anchor="middle">2025</text>
+        </g>
+        <polyline class="line" data-cat="Anfibios" points="44,73 159,84 274,93 389,102 504,110"><title>Sapo de Atacama</title></polyline>
+        <polyline class="line" data-cat="Anfibios" points="44,62 159,88 274,117 389,148 504,176"><title>Ranita de Los Queules</title></polyline>
+        <polyline class="line" data-cat="Anfibios" points="44,40 159,62 274,80 389,106 504,227"><title>Ranita de Darwin</title></polyline>
+        <polyline class="line" data-cat="Aves" points="44,40 159,117 274,201 389,190 504,187"><title>Picaflor de Arica</title></polyline>
+        <polyline class="line" data-cat="Aves" points="44,51 159,73 274,97 389,124 504,146"><title>Becacina pintada</title></polyline>
+        <polyline class="line" data-cat="Aves" points="44,95 159,102 274,88 389,86 504,99"><title>Perdiz austral</title></polyline>
+        <polyline class="line" data-cat="Insectos" points="44,40 159,128 274,207 389,216 504,220"><title>Abejorro nativo</title></polyline>
+        <polyline class="line" data-cat="Insectos" points="44,73 159,84 274,66 389,80 504,75"><title>Madre de la culebra</title></polyline>
+        <polyline class="line" data-cat="Insectos" points="44,106 159,117 274,88 389,110 504,102"><title>Abeja negra</title></polyline>
+        <polyline class="line" data-cat="Mamíferos" points="44,117 159,150 274,168 389,154 504,183"><title>Chinchilla cordillerana</title></polyline>
+        <polyline class="line" data-cat="Mamíferos" points="44,62 159,86 274,110 389,137 504,161"><title>Chungungo</title></polyline>
+        <polyline class="line" data-cat="Mamíferos" points="44,84 159,110 274,99 389,130 504,154"><title>Zorro chilote</title></polyline>
+      </svg>
+      <p class="note">Elige una categoría para destacar sus tres especies.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="table">
+        <thead><tr><th scope="col">Especie</th><th scope="col">Categoría</th><th scope="col">Trayectoria</th><th scope="col">Respaldo</th></tr></thead>
+        <tbody>
+          <tr data-cat="Anfibios"><th scope="row">Sapo de Atacama</th><td>Anfibios</td><td>Descendente leve</td><td>Inferencia ecológica</td></tr>
+          <tr data-cat="Anfibios"><th scope="row">Ranita de Los Queules</th><td>Anfibios</td><td>Descendente pronunciada</td><td>Inferencia ecológica</td></tr>
+          <tr data-cat="Anfibios"><th scope="row">Ranita de Darwin</th><td>Anfibios</td><td>Descendente pronunciada</td><td>Declive local documentado</td></tr>
+          <tr data-cat="Aves"><th scope="row">Picaflor de Arica</th><td>Aves</td><td>Descendente con recuperación leve</td><td>Estimaciones de abundancia</td></tr>
+          <tr data-cat="Aves"><th scope="row">Becacina pintada</th><td>Aves</td><td>Descendente moderada</td><td>Tendencia global inferida</td></tr>
+          <tr data-cat="Aves"><th scope="row">Perdiz austral</th><td>Aves</td><td>Fluctuante leve</td><td>Escenario de diseño</td></tr>
+          <tr data-cat="Insectos"><th scope="row">Abejorro nativo</th><td>Insectos</td><td>Descendente pronunciada</td><td>Indicador ecológico local</td></tr>
+          <tr data-cat="Insectos"><th scope="row">Madre de la culebra</th><td>Insectos</td><td>Fluctuante leve</td><td>Escenario de diseño</td></tr>
+          <tr data-cat="Insectos"><th scope="row">Abeja negra</th><td>Insectos</td><td>Fluctuante leve</td><td>Escenario de diseño</td></tr>
+          <tr data-cat="Mamíferos"><th scope="row">Chinchilla cordillerana</th><td>Mamíferos</td><td>Descendente con fluctuaciones</td><td>Inferencia ecológica</td></tr>
+          <tr data-cat="Mamíferos"><th scope="row">Chungungo</th><td>Mamíferos</td><td>Descendente moderada</td><td>Inferencia ecológica</td></tr>
+          <tr data-cat="Mamíferos"><th scope="row">Zorro chilote</th><td>Mamíferos</td><td>Descendente con fluctuaciones</td><td>Inferencia territorial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="sub" id="demo">Demostración interactiva</h3>
+  <figure class="slot " style="--ratio:16/8"><span>Demostración embebida de la máquina</span></figure>
+</div>
+</section>
+
+<section id="marco-teorico" class="sec sec--alt">
+<div class="wrap">
+  <header class="sec__head">
+    <h2>Marco teórico</h2>
+    <p class="lead">De la idea que motiva el proyecto a los referentes que lo informan, y de ahí a la selección de las doce especies que suenan en la máquina.</p>
+  </header>
+
+  <div class="split">
+    <div>
+      <h3>Planteamiento conceptual</h3>
+      <p>El proyecto parte de la propuesta de Donna Haraway de seguir con el problema: estar presentes y entrelazados con otras especies, sin refugiarse en pasados ideales ni en futuros apocalípticos.</p>
+    </div>
+    <blockquote class="quote">
+      <p>[Insertar la cita de Haraway de la lámina 2]</p>
+      <footer>Donna Haraway (2019). <cite>Seguir con el problema. Generar parentesco en el Chthuluceno.</cite></footer>
+    </blockquote>
+  </div>
+
+  <h3 class="sub">Abordar el problema</h3>
+  <div class="cards cards--3">
+    <article class="card"><span class="num">1</span><h4>Conocimientos situados</h4><p>[Texto breve: desde qué territorio y qué especies se trabaja]</p></article>
+    <article class="card"><span class="num">2</span><h4>Posibilidades y técnicas disponibles</h4><ul class="chips"><li>Máquina sonora</li><li>Piezas gráficas</li></ul></article>
+    <article class="card"><span class="num">3</span><h4>Replantear la relación multiespecies</h4><p>[Texto breve: cómo la máquina cambia la forma de escuchar a otras especies]</p></article>
+  </div>
+
+  <h3 class="sub">Estado del arte</h3>
+  <div class="cards cards--2">
+    <article class="card">
+      <p class="eyebrow">Paisaje sonoro y biodiversidad</p><h4>Bernie Krause</h4>
+      <p>Músico y ecologista. Fundó Wild Sanctuary en 1968 y archiva paisajes sonoros naturales. Propone que la crisis climática se puede escuchar.</p>
+      <ul class="chips"><li>Geofonía: sonidos naturales no biológicos</li><li>Biofonía: sonido de los organismos</li><li>Antropofonía: sonido humano</li></ul>
+      <p><strong>This Is What Extinction Sounds Like:</strong> grabaciones del mismo lugar en las mismas condiciones, que muestran cómo baja la presencia de especies con el tiempo.</p>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Codificar naturaleza</p>
+      <p><strong>The Nature of Code</strong>, de Daniel Shiffman: libro y recurso en línea que explora en Processing las propiedades emergentes e impredecibles de la naturaleza.</p>
+      <p><strong>Tortugas, termitas y atascos de tráfico</strong>, de Mitchel Resnick: sistemas descentralizados y el papel de la aleatoriedad en procesos autoorganizados, programados en StarLogo.</p>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Instalaciones y máquinas sonoras</p>
+      <p><strong>Nature Manifesto</strong>, de Björk y Aleph Molinari (Centre Pompidou): instalación que recrea con inteligencia artificial los sonidos de animales extintos y en peligro.</p>
+      <p><strong>Percu-Synth</strong>, de GC Lab Chile: laboratorio portátil de electrónica y síntesis de audio, con librerías de paisajes sonoros y animales.</p>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Educación ambiental sonora</p>
+      <p><strong>Museo Bioacústico:</strong> organización sin fines de lucro que pone en valor el patrimonio natural sonoro.</p>
+      <p><strong>Escucha atenta, sonidos de aves:</strong> repositorio de aves de Chile que vincula imagen, sonido y una breve descripción.</p>
+    </article>
+  </div>
+
+  <h3 class="sub">Selección de especies y metodología</h3>
+  <p class="lead lead--dark">Se partió del listado del Proceso de Clasificación RCE del Ministerio del Medio Ambiente y se filtró hasta quedar con doce especies: cuatro categorías y tres zonas del país.</p>
+  <ol class="funnel">
+    <li class="card"><span class="num">1</span><strong class="big">1.600</strong><p>especies del listado RCE, clasificadas del 1.º al 20.º proceso (actualizado a octubre de 2026).</p></li>
+    <li class="card card--accent"><span class="num">2</span><h4>Tres filtros a la vez</h4><p>Reino: solo Animalia.<br>Clase: Amphibia, Mammalia, Insecta y Aves.<br>Categoría vigente: solo CR, EN y VU.</p></li>
+    <li class="card"><span class="num">3</span><strong class="big">197</strong><p>especies preseleccionadas.</p></li>
+    <li class="card card--accent"><span class="num">4</span><strong class="big">12</strong><p>especies finales y selección de sus audios.</p></li>
+  </ol>
+  <p class="note">Columnas conservadas: nombre común, nombre científico, endémica, distribución por regiones, categoría vigente, anterior y ante anterior.</p>
+  <div class="refgroup"><h4>Anfibios</h4><div class="species">
+    <article class="card card--sm"><h5>Sapo de Atacama</h5><p class="sci">Rhinella atacamensis</p><ul class="chips"><li>Norte</li><li>VU</li><li>Endémica</li></ul></article>
+    <article class="card card--sm"><h5>Ranita de Los Queules</h5><p class="sci">Eupsophus septentrionalis</p><ul class="chips"><li>Centro</li><li>EN</li><li>Endémica</li></ul></article>
+    <article class="card card--sm"><h5>Ranita de Darwin</h5><p class="sci">Rhinoderma darwinii</p><ul class="chips"><li>Centro-sur</li><li>EN</li></ul></article>
+  </div></div>
+  <div class="refgroup"><h4>Aves</h4><div class="species">
+    <article class="card card--sm"><h5>Picaflor de Arica</h5><p class="sci">Eulidia yarrellii</p><ul class="chips"><li>Norte</li><li>CR</li><li>Endémica</li></ul></article>
+    <article class="card card--sm"><h5>Becacina pintada</h5><p class="sci">Nycticryphes semicollaris</p><ul class="chips"><li>Norte-centro</li><li>EN</li></ul></article>
+    <article class="card card--sm"><h5>Perdiz austral</h5><p class="sci">Tinamotis ingoufi</p><ul class="chips"><li>Sur</li><li>VU</li></ul></article>
+  </div></div>
+  <div class="refgroup"><h4>Insectos</h4><div class="species">
+    <article class="card card--sm"><h5>Abejorro nativo</h5><p class="sci">Bombus dahlbomii</p><ul class="chips"><li>Norte a sur</li><li>EN</li></ul></article>
+    <article class="card card--sm"><h5>Madre de la culebra</h5><p class="sci">Acanthinodera cumingii</p><ul class="chips"><li>Norte-centro</li><li>VU</li><li>Endémica</li></ul></article>
+    <article class="card card--sm"><h5>Abeja negra</h5><p class="sci">Centris nigerrima</p><ul class="chips"><li>Norte a sur</li><li>VU</li></ul></article>
+  </div></div>
+  <div class="refgroup"><h4>Mamíferos</h4><div class="species">
+    <article class="card card--sm"><h5>Chinchilla cordillerana</h5><p class="sci">Chinchilla chinchilla</p><ul class="chips"><li>Norte</li><li>CR</li></ul></article>
+    <article class="card card--sm"><h5>Chungungo</h5><p class="sci">Lontra felina</p><ul class="chips"><li>Norte a sur</li><li>EN</li></ul></article>
+    <article class="card card--sm"><h5>Zorro de Chiloé</h5><p class="sci">Lycalopex fulvipes</p><ul class="chips"><li>Centro-sur</li><li>EN</li><li>Endémica</li></ul></article>
+  </div></div>
+
+  <h3 class="sub">Bibliografía</h3>
+  <ul class="biblio">
+    <li>Haraway, D. J. (2019). <em>Seguir con el problema. Generar parentesco en el Chthuluceno</em>. Consonni.</li>
+    <li>McDonald, K., y Tan, M. (2017). <em>Bird Sounds</em>. Google Creative Lab.</li>
+    <li>Tsonami Records. (2017). <em>4300 km: Grabaciones de campo de artistas chilenos</em>.</li>
+    <li>[Completar con el resto de la lámina de bibliografía, en formato APA y con enlaces]</li>
+  </ul>
+</div>
+</section>
+
+<section id="materiales" class="sec">
+<div class="wrap">
+  <header class="sec__head">
+    <h2>Materiales</h2>
+    <p class="lead">Todo lo que se necesitó para construir la máquina: componente, proveedor, si se compró, se tenía o se prestó, cantidad y precio.</p>
+    <ul class="chips" aria-label="Estados"><li class="is-bought">Comprado</li><li>Propia</li><li>Prestada</li></ul>
+  </header>
+  <ul class="materials">
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Raspberry Pi Pico 2W</span></figure><h4>Raspberry Pi Pico 2W</h4><p class="vendor">MCI Electronics</p><ul class="chips"><li>Prestada</li><li>1 u</li><li>$14.990</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Cable micro USB</span></figure><h4>Cable micro USB</h4><p class="vendor">Mechatronic Store</p><ul class="chips"><li>Propia</li><li>1 u</li><li>$2.190</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Protoboard</span></figure><h4>Protoboard</h4><p class="vendor">Mechatronic Store</p><ul class="chips"><li>Propia</li><li>1 u</li><li>$3.790</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Potenciómetro B100K</span></figure><h4>Potenciómetro B100K</h4><p class="vendor">Afel</p><ul class="chips"><li class="is-bought">Comprado</li><li>10 u</li><li>$4.500</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Parlante</span></figure><h4>Parlante</h4><p class="vendor">Afel</p><ul class="chips"><li>Propia</li><li>1 u</li><li>$3.000</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Botón pulsador</span></figure><h4>Botón pulsador</h4><p class="vendor">Afel</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 u</li><li>$100</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Multiplexor</span></figure><h4>Multiplexor</h4><p class="vendor">Afel</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 u</li><li>$2.000</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Cables Dupont macho-macho</span></figure><h4>Cables Dupont macho-macho</h4><p class="vendor">Afel</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 pack</li><li>$1.000</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Cables Dupont macho-hembra</span></figure><h4>Cables Dupont macho-hembra</h4><p class="vendor">Afel</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 pack</li><li>$1.000</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Cables Dupont macho-hembra</span></figure><h4>Cables Dupont macho-hembra</h4><p class="vendor">Afel</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 pack</li><li>$1.000</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Amplificador MAX98357A (I2S)</span></figure><h4>Amplificador MAX98357A (I2S)</h4><p class="vendor">Mercado Libre</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 u</li><li>$1.114</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Filamento PLA Cherry</span></figure><h4>Filamento PLA Cherry</h4><p class="vendor">Todotoner</p><ul class="chips"><li class="is-bought">Comprado</li><li>10 u</li><li>$10.990</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Filamento PLA Verde</span></figure><h4>Filamento PLA Verde</h4><p class="vendor">Todotoner</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 u</li><li>$13.890</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Resistencia 10 kΩ</span></figure><h4>Resistencia 10 kΩ</h4><p class="vendor">Mechatronic Store</p><ul class="chips"><li>Propia</li><li>1 u</li><li>$100</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Plancha de terciado 3 mm</span></figure><h4>Plancha de terciado 3 mm</h4><p class="vendor">Imperial</p><ul class="chips"><li class="is-bought">Comprado</li><li>1 u</li><li>$9.310</li></ul></li>
+    <li class="mat"><figure class="slot " style="--ratio:4/3"><span>Foto: Tornillo M3 con tuerca</span></figure><h4>Tornillo M3 con tuerca</h4><p class="vendor">Sodimac</p><ul class="chips"><li class="is-bought">Comprado</li><li>4 packs</li><li>$5.160</li></ul></li>
+  </ul>
+  <p class="total"><span>Total</span><strong>$50.064</strong></p>
+
+  <h3 class="sub">Proceso de diseño de la carcasa</h3>
+  <ol class="process">
+    <li><figure class="slot " style="--ratio:4/3"><span>Boceto</span></figure><p><span class="num">1</span>Boceto</p></li>
+    <li><figure class="slot " style="--ratio:4/3"><span>Render con IA</span></figure><p><span class="num">2</span>Render con IA</p></li>
+    <li><figure class="slot " style="--ratio:4/3"><span>Corte y grabado láser</span></figure><p><span class="num">3</span>Corte y grabado láser</p></li>
+    <li><figure class="slot " style="--ratio:4/3"><span>Modelado 3D</span></figure><p><span class="num">4</span>Modelado 3D</p></li>
+    <li><figure class="slot " style="--ratio:4/3"><span>Render final</span></figure><p><span class="num">5</span>Render final</p></li>
+  </ol>
+</div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><strong>BIO-SYNTH</strong><p>Taller máquinas computacionales · Examen</p></div>
+    <p>Magdalena Balart · Catalina Oyanedel · Yaira Ruiz · Marcela Zuñiga<br>Equipo docente: Aarón Montoya, Matías Serrano, Emilia Guerra</p>
+  </div>
+</footer>
+
+<script>
+// Filtro de categoría para el gráfico y la tabla de temporalidad
+(function () {
+  var tabs = document.querySelectorAll('.tabs button');
+  var lines = document.querySelectorAll('.line');
+  var rows = document.querySelectorAll('.table tbody tr');
+  function apply(cat) {
+    tabs.forEach(function (b) { b.classList.toggle('is-on', b.dataset.cat === cat); });
+    lines.forEach(function (l) { l.classList.toggle('is-dim', cat !== 'Todas' && l.dataset.cat !== cat); });
+    rows.forEach(function (r) { r.classList.toggle('is-dim', cat !== 'Todas' && r.dataset.cat !== cat); });
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.cat); }); });
+})();
+</script>
+</body>
+</html>
